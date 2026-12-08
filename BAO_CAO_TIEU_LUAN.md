@@ -21,7 +21,7 @@ Tài liệu này là khung nội dung. Sinh viên cần bổ sung họ tên, MSS
 - Wireframe
 - Bảng màu và typography
 - 5 màn hình desktop và mobile
-- Link Figma công khai
+- Link Figma công khai: https://www.figma.com/design/TZaIzvA0cu2dx2JUKalGZS/Untitled?node-id=3-8&t=FzKIXE2Bmc6YaSBa-1
 
 ## Chương 4. Thiết kế hệ thống
 - Sơ đồ frontend – API – cơ sở dữ liệu

@@ -67,7 +67,7 @@ const children = [
   p('Sản phẩm đã hoàn thành frontend React, API Express, Prisma, đăng nhập JWT/bcrypt, phân quyền admin, upload ảnh và CRUD cho các đối tượng chính. Hạn chế còn lại là chưa có Figma công khai, website/API đã triển khai lên mạng và video demo.'),
   heading('Phụ lục'),
   p('GitHub: https://github.com/lamminhduong2k3/Quan-Ly-Thu-Vien'),
-  p('Figma: Chưa bổ sung'),
+  p('Figma: https://www.figma.com/design/TZaIzvA0cu2dx2JUKalGZS/Untitled?node-id=3-8&t=FzKIXE2Bmc6YaSBa-1'),
   p('Website: Chưa triển khai'),
   p('Video demo: Chưa quay'),
   p('Công cụ AI: GitHub Copilot hỗ trợ xây dựng mã nguồn, kiểm thử, tài liệu và tối ưu giao diện.')
@@ -102,7 +102,7 @@ h1 { font-size: 20pt; } h2 { font-size: 16pt; } table { border-collapse: collaps
 <h2>Kết quả Lighthouse production mobile</h2><table><tr><th>Mục</th><th>Điểm</th><th>Kết luận</th></tr>${lighthouseRows.map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</table>
 <p class="scores">Performance 100 - Accessibility 91 - Best Practices 100 - SEO 100</p>
 <h1>Chương 7. Kết luận</h1><p>Sản phẩm đã hoàn thành frontend React, API Express, Prisma, đăng nhập JWT/bcrypt, phân quyền admin, upload ảnh và CRUD. Hạn chế còn lại là Figma công khai, website/API triển khai lên mạng và video demo.</p>
-<h1>Tài liệu tham khảo và phụ lục</h1><p>GitHub: https://github.com/lamminhduong2k3/Quan-Ly-Thu-Vien</p><p>Figma: Chưa bổ sung</p><p>Website: Chưa triển khai</p><p>Video demo: Chưa quay</p><p>Công cụ AI: GitHub Copilot hỗ trợ xây dựng mã nguồn, kiểm thử, tài liệu và tối ưu giao diện.</p>
+<h1>Tài liệu tham khảo và phụ lục</h1><p>GitHub: https://github.com/lamminhduong2k3/Quan-Ly-Thu-Vien</p><p>Figma: https://www.figma.com/design/TZaIzvA0cu2dx2JUKalGZS/Untitled?node-id=3-8&amp;t=FzKIXE2Bmc6YaSBa-1</p><p>Website: Chưa triển khai</p><p>Video demo: Chưa quay</p><p>Công cụ AI: GitHub Copilot hỗ trợ xây dựng mã nguồn, kiểm thử, tài liệu và tối ưu giao diện.</p>
 </body></html>`;
 
 fs.writeFileSync(path.join(root, 'BaoCao_TieuLuan.html'), html);
