@@ -1,0 +1,67 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  USER
+}
+
+enum LoanStatus {
+  BORROWED
+  RETURNED
+  OVERDUE
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
+  role      Role     @default(USER)
+  createdAt DateTime @default(now())
+  reader    Reader?
+}
+
+model Book {
+  id        Int      @id @default(autoincrement())
+  title     String
+  author    String
+  isbn      String   @unique
+  category  String
+  quantity  Int
+  imageUrl  String?
+  loans     Loan[]
+  createdAt DateTime @default(now())
+}
+
+model Reader {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  phone     String
+  status    String   @default("ACTIVE")
+  userId    Int?     @unique
+  user      User?    @relation(fields: [userId], references: [id])
+  loans     Loan[]
+  createdAt DateTime @default(now())
+}
+
+model Loan {
+  id         Int        @id @default(autoincrement())
+  code       String     @unique
+  readerId   Int
+  bookId     Int
+  borrowDate DateTime
+  dueDate    DateTime
+  returnedAt DateTime?
+  status     LoanStatus @default(BORROWED)
+  reader     Reader     @relation(fields: [readerId], references: [id])
+  book       Book       @relation(fields: [bookId], references: [id])
+  createdAt  DateTime   @default(now())
+}

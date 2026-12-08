@@ -1,0 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color: #252238; background: #f8f8fc; font-family: 'DM Sans', sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+button, input, select { font: inherit; }
+.card { @apply rounded-xl border border-slate-100 bg-white shadow-sm; }
+.primary { @apply rounded-lg bg-brand px-4 py-2.5 font-semibold text-white transition hover:bg-violet-800 disabled:opacity-50; }
+.secondary { @apply rounded-lg border border-slate-200 bg-white px-4 py-2.5 font-semibold text-slate-700 hover:bg-slate-50; }
+.field { @apply w-full rounded-lg border border-slate-200 px-3 py-2.5 outline-none focus:border-brand focus:ring-2 focus:ring-violet-100; }
+.nav-active { @apply bg-violet-50 text-brand font-semibold; }
+.table th { @apply border-b bg-slate-50 px-4 py-3 text-left text-xs font-bold uppercase text-slate-400; }
+.table td { @apply border-b border-slate-100 px-4 py-3 text-sm; }
