@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Báo cáo tiểu luận</title>
+<style>
+@page { margin: 2cm 2cm 2cm 3cm; }
+body { font-family: "Times New Roman", serif; font-size: 13pt; line-height: 1.3; }
+h1 { font-size: 20pt; } h2 { font-size: 16pt; } table { border-collapse: collapse; width: 100%; font-size: 10pt; } th,td { border: 1px solid #777; padding: 6px; } th { background: #eee; }
+.cover { text-align:center; padding: 100px 0 180px; } .scores { font-weight:bold; } img { max-width: 100%; border:1px solid #ddd; }
+</style></head><body>
+<div class="cover"><h1>TIỂU LUẬN THIẾT KẾ WEB</h1><h2>Tiệm sách của Đương - Hệ thống quản lý thư viện</h2><p>Học phần: Thiết kế web - INF0823.CM</p><p>Họ tên: ................................</p><p>MSSV: ................................</p><p>Lớp: ................................</p><p>Giảng viên: ThS. Lê Thanh Thoại</p></div>
+<h1>Chương 1. Tổng quan</h1><p>Ứng dụng quản lý thư viện đáp ứng nhu cầu theo dõi sách, độc giả, mượn/trả và thống kê hoạt động. Người dùng mục tiêu gồm quản trị viên thư viện và độc giả.</p>
+<h1>Chương 2. Công nghệ</h1><p>Frontend dùng React, React Router và Tailwind CSS. Backend dùng Node.js, Express và Prisma. Cơ sở dữ liệu demo dùng SQLite; có thể chuyển sang PostgreSQL khi triển khai. Xác thực dùng JWT và bcrypt.</p>
+<h1>Chương 3. Thiết kế giao diện</h1><p>Giao diện gồm đăng nhập, tổng quan, kho sách, độc giả và mượn/trả, đáp ứng desktop và mobile.</p>
+<h1>Chương 4. Thiết kế hệ thống</h1><p>Frontend gọi REST API; API kiểm tra dữ liệu, xác thực JWT và phân quyền; Prisma truy vấn cơ sở dữ liệu. Thực thể chính: User, Reader, Book và Loan.</p>
+<h1>Chương 5. Cài đặt</h1><p><b>Cấu trúc:</b> client chứa React, server chứa Express/Prisma, prisma/migrations chứa migration, lighthouse-results chứa kết quả Lighthouse.</p>
+<h2>Ảnh giao diện</h2><img src="report-assets/login.png" alt="Trang đăng nhập"><p>Hình 1. Trang đăng nhập</p><img src="report-assets/dashboard.png" alt="Trang tổng quan"><p>Hình 2. Trang tổng quan</p>
+<h1>Chương 6. Kiểm thử</h1><table><tr><th>STT</th><th>Nội dung</th><th>Điều kiện</th><th>Kết quả mong đợi</th><th>Trạng thái</th></tr><tr><td>1</td><td>Health API</td><td>GET /api/health</td><td>200 và status ok</td><td>Đạt</td></tr><tr><td>2</td><td>Đăng nhập sai</td><td>Sai mật khẩu</td><td>401</td><td>Đạt</td></tr><tr><td>3</td><td>Đăng nhập admin</td><td>Thông tin demo</td><td>200 và JWT</td><td>Đạt</td></tr><tr><td>4</td><td>Không có quyền</td><td>POST books không token</td><td>401</td><td>Đạt</td></tr><tr><td>5</td><td>Xem danh sách sách</td><td>GET /api/books</td><td>Danh sách và phân trang</td><td>Đạt</td></tr><tr><td>6</td><td>Thêm độc giả sai</td><td>Email sai</td><td>400</td><td>Đạt</td></tr><tr><td>7</td><td>Admin thêm sách</td><td>Dữ liệu hợp lệ + JWT</td><td>201</td><td>Đạt</td></tr><tr><td>8</td><td>Trùng ISBN</td><td>ISBN đã tồn tại</td><td>409</td><td>Đạt</td></tr><tr><td>9</td><td>Tạo phiếu mượn sai</td><td>Thiếu reader/book</td><td>400</td><td>Đạt</td></tr><tr><td>10</td><td>Trả sách</td><td>PATCH loan return</td><td>200 và RETURNED</td><td>Đạt</td></tr><tr><td>11</td><td>Tài khoản thường gọi admin</td><td>JWT role USER</td><td>403</td><td>Đạt</td></tr><tr><td>12</td><td>Giao diện mobile</td><td>Viewport điện thoại</td><td>Không vỡ bố cục</td><td>Đạt</td></tr></table>
+<h2>Kết quả Lighthouse production mobile</h2><table><tr><th>Mục</th><th>Điểm</th><th>Kết luận</th></tr><tr><td>Performance</td><td>100</td><td>Đạt</td></tr><tr><td>Accessibility</td><td>91</td><td>Đạt</td></tr><tr><td>Best Practices</td><td>100</td><td>Đạt</td></tr><tr><td>SEO</td><td>100</td><td>Đạt</td></tr></table>
+<p class="scores">Performance 100 - Accessibility 91 - Best Practices 100 - SEO 100</p>
+<h1>Chương 7. Kết luận</h1><p>Sản phẩm đã hoàn thành frontend React, API Express, Prisma, đăng nhập JWT/bcrypt, phân quyền admin, upload ảnh và CRUD. Hạn chế còn lại là Figma công khai, website/API triển khai lên mạng và video demo.</p>
+<h1>Tài liệu tham khảo và phụ lục</h1><p>GitHub: https://github.com/lamminhduong2k3/Quan-Ly-Thu-Vien</p><p>Figma: Chưa bổ sung</p><p>Website: Chưa triển khai</p><p>Video demo: Chưa quay</p><p>Công cụ AI: GitHub Copilot hỗ trợ xây dựng mã nguồn, kiểm thử, tài liệu và tối ưu giao diện.</p>
+</body></html>

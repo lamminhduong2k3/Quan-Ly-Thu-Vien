@@ -79,7 +79,7 @@ function Shell({ user, onLogout }) {
         </div>
       </aside>
       <main className="min-w-0 flex-1">
-        <header className="flex h-16 items-center justify-between border-b border-slate-100 bg-white px-5 md:px-8"><button className="md:hidden" onClick={() => setMobileOpen(true)}>☰</button><p className="text-sm text-slate-400">Trang chủ <span className="mx-2">/</span><strong className="text-ink">Hệ thống</strong></p><div className="h-8 w-8 rounded-full bg-brand" /></header>
+        <header className="flex h-16 items-center justify-between border-b border-slate-100 bg-white px-5 md:px-8"><button className="md:hidden" onClick={() => setMobileOpen(true)}>☰</button><p className="text-sm text-slate-600">Trang chủ <span className="mx-2">/</span><strong className="text-ink">Hệ thống</strong></p><div className="h-8 w-8 rounded-full bg-brand" /></header>
         <div className="mx-auto max-w-[1400px] p-5 md:p-8"><Routes>
           <Route path="/" element={<Dashboard />} />
           <Route path="/books" element={<Books />} />
@@ -136,7 +136,6 @@ function Books() {
   useEffect(() => { load(); }, []);
 
   async function add(event) {
-    event.preventEvent?.();
     event.preventDefault();
     setError('');
     try {
